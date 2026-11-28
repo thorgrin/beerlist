@@ -6,6 +6,7 @@ from xml.etree import ElementTree as ET
 import re
 import sys
 import json
+from time import time_ns
 import common as beerlib
 
 
@@ -57,7 +58,8 @@ CACHE_FILE = os.path.join(cwd, '../cache/untappd.json')
 USER = sys.argv[1]
 IRC_NICK = sys.argv[2]
 
-html = beerlib.download_html('https://untappd.com/user/' + USER)
+profile_url = f'https://untappd.com/user/{USER}?_tmp={time_ns()}'
+html = beerlib.download_html(profile_url)
 if not html:
     exit(-2)
 
