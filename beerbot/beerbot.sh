@@ -48,6 +48,16 @@ do
 	fi
 
 	if [ -z $bar ]; then
+		pattern='^[0-9]+ <dpmbaktualne> (6 ?7) \| .*$'
+		[[ $line =~ $pattern ]]
+		if [ ! -z "${BASH_REMATCH}" ]; then
+			nick='dpmbaktualne'
+			bar='_67_'
+			param=${BASH_REMATCH[1]}
+		fi
+	fi
+
+	if [ -z $bar ]; then
 		continue
 	fi
 
@@ -142,6 +152,13 @@ do
 			;;
 		_ivo_)
 			echo "Ivo je kokot!" > "${CHANNEL_DIR}/in"
+			;;
+		_67_)
+			if [ "$param" = "6 7" ]; then
+				echo "HUE HUE" > "${CHANNEL_DIR}/in"
+			else
+				echo "hue hue" > "${CHANNEL_DIR}/in"
+			fi
 			;;
 		*)
 			echo "$nick: tvoje stara je $bar $param" > "${CHANNEL_DIR}/in"
